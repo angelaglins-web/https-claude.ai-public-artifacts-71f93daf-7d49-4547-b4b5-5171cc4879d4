@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Mental – Legislação Campo Grande MS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #cbd5e1;
+    --accent1: #d97706;
+    --accent2: #059669;
+    --accent3: #4f46e5;
+    --accent4: #dc2626;
+    --accent5: #0284c7;
+    --accent6: #9333ea;
+    --accent7: #ea580c;
+    --accent8: #0d9488;
+    --text: #1e293b;
+    --muted: #64748b;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(245,158,11,.18) 0%, transparent 70%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(245,158,11,.15);
+    border: 1px solid rgba(245,158,11,.35);
+    color: var(--accent1);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff;
+  }
+  .header h1 span { color: var(--accent1); }
+  .header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .laws-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .law-chip {
+    background: rgba(99,102,241,.12);
+    border: 1px solid rgba(99,102,241,.3);
+    color: #a5b4fc;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* NAV TABS */
+  .nav-wrap {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    color: #64748b;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+    text-transform: uppercase;
+  }
+  .tab:hover { color: #1e293b; }
+  .tab.active { color: #1e293b; border-bottom-color: var(--tab-color, var(--accent1)); }
+  .tab .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--tab-color, var(--accent1));
+    flex-shrink: 0;
+  }
+
+  /* MAIN CONTENT */
+  .main { padding: 36px 40px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .accent { color: var(--sec-color, var(--accent1)); }
+  .section-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  /* GRID CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--card-accent, var(--accent1));
+    box-shadow: 0 6px 20px rgba(0,0,0,.08);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent1));
+  }
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .card-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--card-accent, var(--accent1));
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+  .card-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--card-accent, var(--accent1));
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .card-unit {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 8px;
+  }
+  .card-law {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10px;
+    color: var(--muted);
+    background: rgba(255,255,255,.04);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* TABLE */
+  .table-wrap {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  }
+  .table-header {
+    background: #f8fafc;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    padding: 10px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  td {
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .val-highlight {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .tag-sim { color: #34d399; font-weight: 600; }
+  .tag-nao { color: #f87171; font-weight: 600; }
+  .tag-var { color: #fbbf24; font-weight: 600; }
+  .tag-na  { color: var(--muted); font-weight: 500; font-style: italic; }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+  .alert strong { display: block; margin-bottom: 3px; font-family: 'Syne', sans-serif; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; opacity: .75; }
+
+  /* BIG STAT ROW */
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-box {
+    flex: 1;
+    min-width: 120px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+  .stat-box .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--stat-color, var(--accent1));
+    line-height: 1;
+  }
+  .stat-box .lbl { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+  /* COLLAPSIBLE */
+  .collapsible {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .coll-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .coll-head:hover { background: #f8fafc; }
+  .coll-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .coll-arrow { color: #94a3b8; transition: transform .2s; font-size: 14px; }
+  .coll-arrow.open { transform: rotate(90deg); }
+  .coll-body {
+    display: none;
+    padding: 0 18px 16px;
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.7;
+    border-top: 1px solid #e2e8f0;
+  }
+  .coll-body.show { display: block; }
+  .coll-body p { margin-top: 10px; }
+
+  /* DUAL COL */
+  .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 700px) { .dual { grid-template-columns: 1fr; } }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section.active { animation: fadeUp .35s ease; }
+
+  /* OVERVIEW MIND MAP center hub */
+  .hub {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 36px 0;
+  }
+  .hub-center {
+    background: linear-gradient(135deg, #1e3a5f, #1e40af);
+    border: 2px solid var(--accent1);
+    border-radius: 16px;
+    padding: 22px 28px;
+    text-align: center;
+    min-width: 180px;
+    box-shadow: 0 4px 24px rgba(30,64,175,.25);
+  }
+  .hub-center .name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fbbf24;
+  }
+  .hub-center .sub { font-size: 11px; color: #93c5fd; margin-top: 4px; }
+
+  .hub-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 720px;
+  }
+  .hub-node {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: center;
+    min-width: 130px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .hub-node:hover { transform: translateY(-3px); border-color: var(--node-color); box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+  .hub-node .n-icon { font-size: 22px; margin-bottom: 5px; }
+  .hub-node .n-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--node-color);
+  }
+  .hub-node .n-count { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">📍 Campo Grande – MS</div>
+  <h1>Legislação Urbanística <span>&amp; Edilícia</span></h1>
+  <p>Parâmetros técnicos consolidados para projetos residenciais multifamiliares (HIS)</p>
+  <div class="laws-bar">
+    <span class="law-chip">📘 Plano Diretor LC 341/2018 (PDDUA)</span>
+    <span class="law-chip">🏗️ Código de Obras Lei 1866/79</span>
+    <span class="law-chip">🗺️ LOUOS LC 74/2005</span>
+    <span class="law-chip">🏘️ HIS LC 109/2007</span>
+    <span class="law-chip">♿ Decreto Federal 9.451/2018</span>
+    <span class="law-chip">📐 NBR 9050 | NBR 15.575</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap" id="nav">
+  <div class="tab active" style="--tab-color:#f59e0b" data-sec="overview" onclick="switchTab(this,'overview')"><span class="dot"></span>Visão Geral</div>
+  <div class="tab" style="--tab-color:#10b981" data-sec="tipologia" onclick="switchTab(this,'tipologia')"><span class="dot"></span>Tipologia</div>
+  <div class="tab" style="--tab-color:#6366f1" data-sec="aeracao" onclick="switchTab(this,'aeracao')"><span class="dot"></span>Aeração &amp; Iluminação</div>
+  <div class="tab" style="--tab-color:#0ea5e9" data-sec="pedireito" onclick="switchTab(this,'pedireito')"><span class="dot"></span>Pé-Direito</div>
+  <div class="tab" style="--tab-color:#ef4444" data-sec="circulacao" onclick="switchTab(this,'circulacao')"><span class="dot"></span>Circulação &amp; Escada</div>
+  <div class="tab" style="--tab-color:#a855f7" data-sec="vagas" onclick="switchTab(this,'vagas')"><span class="dot"></span>Vagas</div>
+  <div class="tab" style="--tab-color:#f97316" data-sec="urbanismo" onclick="switchTab(this,'urbanismo')"><span class="dot"></span>Parâmetros Urbanos</div>
+  <div class="tab" style="--tab-color:#14b8a6" data-sec="especiais" onclick="switchTab(this,'especiais')"><span class="dot"></span>Unidades Especiais</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- VISÃO GERAL -->
+  <div class="section active" id="overview">
+    <div class="section-title"><span class="accent">🗺️</span> Mapa Geral da Legislação</div>
+    <p class="section-sub">Clique em qualquer bloco abaixo para navegar direto ao tema</p>
+
+    <div class="hub">
+      <div>
+        <div class="hub-center">
+          <div class="name">Campo Grande</div>
+          <div class="sub">Legislação Edilícia &amp; Urbanística</div>
+        </div>
+      </div>
+      <div class="hub-nodes">
+        <div class="hub-node" style="--node-color:#10b981" onclick="switchTabById('tipologia')">
+          <div class="n-icon">🏠</div>
+          <div class="n-label">Tipologia</div>
+          <div class="n-count">Áreas mín. | Ambientes</div>
+        </div>
+        <div class="hub-node" style="--node-color:#6366f1" onclick="switchTabById('aeracao')">
+          <div class="n-icon">🌬️</div>
+          <div class="n-label">Aeração</div>
+          <div class="n-count">Iluminação | Ventilação</div>
+        </div>
+        <div class="hub-node" style="--node-color:#0ea5e9" onclick="switchTabById('pedireito')">
+          <div class="n-icon">📏</div>
+          <div class="n-label">Pé-Direito</div>
+          <div class="n-count">Mínimos por ambiente</div>
+        </div>
+        <div class="hub-node" style="--node-color:#ef4444" onclick="switchTabById('circulacao')">
+          <div class="n-icon">🚪</div>
+          <div class="n-label">Circulação</div>
+          <div class="n-count">Escada | Elevador</div>
+        </div>
+        <div class="hub-node" style="--node-color:#a855f7" onclick="switchTabById('vagas')">
+          <div class="n-icon">🚗</div>
+          <div class="n-label">Vagas</div>
+          <div class="n-count">Dimensões | Percentuais</div>
+        </div>
+        <div class="hub-node" style="--node-color:#f97316" onclick="switchTabById('urbanismo')">
+          <div class="n-icon">🏙️</div>
+          <div class="n-label">Parâm. Urbanos</div>
+          <div class="n-count">CA | TO | Recuos | EIV</div>
+        </div>
+        <div class="hub-node" style="--node-color:#14b8a6" onclick="switchTabById('especiais')">
+          <div class="n-icon">♿</div>
+          <div class="n-label">Unid. Especiais</div>
+          <div class="n-count">PCD | Idoso | Lazer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dual">
+      <div class="alert alert-warn">
+        <span class="alert-icon">⚠️</span>
+        <div>
+          <strong>Atenção – Processo de Revisão</strong>
+          O Código de Obras (Lei 1866/79) e a LOUOS (LC 74/2005) estão <b>em processo de revisão</b>. Confirme sempre a versão vigente antes de protocolar o projeto.
+        </div>
+      </div>
+      <div class="alert alert-info">
+        <span class="alert-icon">📋</span>
+        <div>
+          <strong>Nova Lei Habitacional</strong>
+          Analisar a <b>Lei Complementar nº 551/2025 – HABITA+CG</b> para avaliar se se enquadra nos interesses do empreendimento.
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">📌 Leis de Referência</div>
+      <table>
+        <thead><tr><th>Tema</th><th>Legislação Principal</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Plano Diretor</td><td>LC 341/2018 – PDDUA (última revisão)</td><td><span class="tag-sim">Vigente</span></td></tr>
+          <tr><td>Código de Obras</td><td>Lei 1866/1979</td><td><span class="tag-var">Em revisão</span></td></tr>
+          <tr><td>Uso e Ocupação do Solo</td><td>LC 74/2005 – LOUOS (Consolidada)</td><td><span class="tag-var">Em revisão</span></td></tr>
+          <tr><td>Habitação de Interesse Social</td><td>LC 109/2007 + Decreto Fed. 9.451/2018</td><td><span class="tag-sim">Vigente</span></td></tr>
+          <tr><td>Acessibilidade</td><td>NBR 9050 + Resolução SEMADES 01/2025</td><td><span class="tag-sim">Vigente</span></td></tr>
+          <tr><td>Outorga Onerosa</td><td>LC 469/2022</td><td><span class="tag-sim">Vigente</span></td></tr>
+          <tr><td>Meio Ambiente / Permeabilidade</td><td>Lei 6.914/2022</td><td><span class="tag-sim">Vigente</span></td></tr>
+          <tr><td>HABITA+CG</td><td>LC 551/2025</td><td><span class="tag-sim">Nova – Analisar</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TIPOLOGIA -->
+  <div class="section" id="tipologia" style="--sec-color:#10b981">
+    <div class="section-title"><span class="accent">🏠</span> Tipologia – Áreas Mínimas</div>
+    <p class="section-sub">Base: Código de Obras – Lei 1866/79, Art. 113 e Art. 114 | Portaria MCID 725/2023</p>
+
+    <div class="stat-row">
+      <div class="stat-box" style="--stat-color:#10b981"><div class="num">6 m²</div><div class="lbl">Área mín. quartos / sala / cozinha</div></div>
+      <div class="stat-box" style="--stat-color:#10b981"><div class="num">4 m²</div><div class="lbl">Área mín. área de serviço</div></div>
+      <div class="stat-box" style="--stat-color:#10b981"><div class="num">2 m²</div><div class="lbl">Área mín. banheiro</div></div>
+      <div class="stat-box" style="--stat-color:#a855f7"><div class="num">5,6 m²</div><div class="lbl">Área mín. banheiro PCD</div></div>
+      <div class="stat-box" style="--stat-color:#0ea5e9"><div class="num">Ø 2 m</div><div class="lbl">Diâmetro mín. (quartos/sala/coz.)</div></div>
+      <div class="stat-box" style="--stat-color:#0ea5e9"><div class="num">Ø 0,9 m</div><div class="lbl">Diâmetro mín. banheiro</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">📐 Tabela de Ambientes</div>
+      <table>
+        <thead><tr><th>Ambiente</th><th>Área Mín. (m²)</th><th>Diâm. Mín. (m)</th><th>Base Legal</th></tr></thead>
+        <tbody>
+          <tr><td>Sala Estar / Jantar</td><td class="val-highlight" style="color:#10b981">6,00</td><td>2,00</td><td>Art. 113 – Lei 1866/79</td></tr>
+          <tr><td>1º Dormitório</td><td class="val-highlight" style="color:#10b981">6,00</td><td>2,00</td><td>Art. 113 – Lei 1866/79</td></tr>
+          <tr><td>Demais Dormitórios</td><td class="val-highlight" style="color:#10b981">6,00</td><td>2,00</td><td>Art. 113 – Lei 1866/79</td></tr>
+          <tr><td>Cozinha</td><td class="val-highlight" style="color:#10b981">6,00</td><td>2,00</td><td>Art. 113 – Lei 1866/79</td></tr>
+          <tr><td>Área de Serviço</td><td class="val-highlight" style="color:#f59e0b">4,00</td><td>1,50</td><td>Art. 119 – Lei 1866/79</td></tr>
+          <tr><td>Banheiro</td><td class="val-highlight" style="color:#ef4444">2,00</td><td>0,90</td><td>Art. 113 – Lei 1866/79</td></tr>
+          <tr><td>Banheiro PCD</td><td class="val-highlight" style="color:#a855f7">5,60</td><td>2,00</td><td>NBR 9050 | Dec. 9.451/2018</td></tr>
+          <tr><td>Circulação interna / Corredor UH</td><td>—</td><td><b>0,80</b> (largura mín.)</td><td>Lei 1866/79</td></tr>
+          <tr><td>Varanda</td><td>—  (sem mín. fixado)</td><td>—</td><td>Art. 101 / 104 – Lei 1866/79</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title" style="font-size:15px; margin-bottom:14px;">❓ Perguntas &amp; Respostas Frequentes</div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">🚪 Existe restrição de abertura de um ambiente para outro?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body">
+        <p><b class="tag-sim">SIM.</b> Não são permitidas comunicações diretas entre: (1) banheiros com mictório/latrina e salas de refeições, cozinhas ou despensas; (2) garagens fechadas com dormitórios e cozinhas; (3) dormitórios com cozinhas.</p>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">🔗 É permitido unir área de serviço e cozinha?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body">
+        <p><b class="tag-sim">SIM</b>, porém a legislação não prevê nenhum benefício (redução de área, etc.) para a união. Os mínimos de cada ambiente devem ser respeitados.</p>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">🏡 A varanda é computada no CA?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body">
+        <p><b class="tag-nao">NÃO</b>, se descoberta. Varanda descoberta não é computada como área construída. Saliências sobre recuo frontal: altura ≥ 3,00 m do solo, avanço máx. 1,20 m, extensão ≤ 1/3 da fachada (Art. 104).</p>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">🏗️ Quais ambientes são obrigatórios na UH?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body">
+        <p>Dormitório, Cozinha, Banheiro e Área de Serviço. O Art. 174 prevê flexibilização para HIS mediante aprovação da Prefeitura.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AERAÇÃO -->
+  <div class="section" id="aeracao" style="--sec-color:#6366f1">
+    <div class="section-title"><span class="accent">🌬️</span> Aeração, Iluminação &amp; Ventilação</div>
+    <p class="section-sub">Base: Arts. 119–126 – Lei 1866/79 | ABNT NBR 15.575</p>
+
+    <div class="dual">
+      <div class="alert alert-info">
+        <span class="alert-icon">☀️</span>
+        <div>
+          <strong>Permanência Prolongada (quartos, sala, cozinha...)</strong>
+          Abertura = <b>1/7 da área do compartimento</b> • Mínimo de <b>0,70 m²</b> • Metade do vão deve permitir ventilação
+        </div>
+      </div>
+      <div class="alert alert-success">
+        <span class="alert-icon">🚿</span>
+        <div>
+          <strong>Permanência Transitória (banheiros, corredores...)</strong>
+          Abertura = <b>1/10 da área do compartimento</b> • Mínimo de <b>0,20 m²</b> • Pode ser ventilação indireta / mecânica
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">📊 Fração de Insolação e Ventilação por Ambiente</div>
+      <table>
+        <thead><tr><th>Ambiente</th><th>Fração (Insolação)</th><th>Mínimo m²</th><th>Fração (Ventilação)</th><th>Mínimo m²</th></tr></thead>
+        <tbody>
+          <tr><td>Sala Estar / Jantar</td><td>1/7</td><td>0,70</td><td>1/7</td><td>0,70</td></tr>
+          <tr><td>Escritório</td><td>1/7</td><td>0,70</td><td>1/7</td><td>0,70</td></tr>
+          <tr><td>1º Dormitório</td><td>1/7</td><td>0,70</td><td>1/7</td><td>0,70</td></tr>
+          <tr><td>Demais Dormitórios</td><td>1/7</td><td>0,70</td><td>1/7</td><td>0,70</td></tr>
+          <tr><td>Dormitório PNE</td><td>1/7</td><td>0,70</td><td>1/7</td><td>0,70</td></tr>
+          <tr><td>Cozinha</td><td>1/7</td><td>0,70</td><td>1/7</td><td>0,70</td></tr>
+          <tr><td>Área de Serviço</td><td>1/10</td><td>0,20</td><td>1/10</td><td>0,20</td></tr>
+          <tr><td>Banheiro / Banheiro PCD</td><td>1/10</td><td>0,20</td><td>1/10</td><td>0,20</td></tr>
+          <tr><td>Hall elevador / circulação</td><td>1/10</td><td>0,20</td><td>1/10</td><td>0,20</td></tr>
+          <tr><td>Escada (circulação)</td><td>1/10</td><td>0,20</td><td>1/10</td><td>0,20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title" style="font-size:15px; margin-bottom:14px;">❓ Perguntas Específicas</div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">📐 Cálculo pelo vão osso ou vão útil?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body"><p><b>Vão útil.</b> Conforme Art. 124 da Lei 1866/79.</p></div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">🚫 Banheiro enclausurado é permitido?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body"><p><b class="tag-sim">SIM.</b> Art. 120 permite iluminação artificial e ventilação indireta para compartimentos de permanência transitória. Pode ser shaft, duto, poço ou exaustão mecânica. A abertura entre o compartimento e o exterior não pode ser inferior a 6/100 da área do compartimento.</p></div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">💨 Ventilação mecânica é permitida em halls e corredores?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body"><p><b class="tag-sim">SIM.</b> Art. 120 permite shaft, duto, poço ou exaustão mecânica para compartimentos de permanência transitória.</p></div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">📐 Existe restrição para cálculo de reentrâncias com aberturas?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body"><p><b class="tag-sim">SIM.</b> Art. 126 – Aberturas em reentrâncias são válidas somente quando a <b>largura da reentrância ≥ 1,5× a profundidade</b>.</p></div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">🔲 Vazio / fosso central – regras?</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body"><p>Art. 119 – Poço deve permitir inscrição de <b>círculo de diâm. mín. 3,00 m</b> (ou Hi/3, o que for maior). Para compartimentos transitórios: área mín. de 4,00 m² com menor dimensão de 1,50 m (quando Hi ≤ 10 m). O Código proíbe fossos de banheiros para ventilar quartos ou salas.</p></div>
+    </div>
+  </div>
+
+  <!-- PÉ DIREITO -->
+  <div class="section" id="pedireito" style="--sec-color:#0ea5e9">
+    <div class="section-title"><span class="accent">📏</span> Pé-Direito Mínimo</div>
+    <p class="section-sub">Base: Portaria MCID 725/2023 (Retificada 13/07/2023) | Art. 114 – Lei 1866/79</p>
+
+    <div class="alert alert-warn">
+      <span class="alert-icon">⚠️</span>
+      <div><strong>Atenção</strong> O Código de Obras prevê pé-direito menor que a Portaria MCID. Prevalece o maior (Portaria MCID 725/2023). Sempre conferir qual documento é mais restritivo para o tipo de ambiente.</div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card" style="--card-accent:#0ea5e9">
+        <div class="card-icon">🛋️</div>
+        <div class="card-label">Permanência Prolongada</div>
+        <div class="card-title">Sala, Dormitórios, Cozinha, Área de Serviço</div>
+        <div class="card-value">2,60 m</div>
+        <div class="card-unit">pé-direito mínimo</div>
+        <div class="card-desc">Portaria MCID 725/2023 (prevalece sobre o Cód. de Obras que previa 2,50 m)</div>
+      </div>
+      <div class="card" style="--card-accent:#6366f1">
+        <div class="card-icon">🚿</div>
+        <div class="card-label">Permanência Transitória</div>
+        <div class="card-title">Banheiro, Banheiro PCD, Circulações</div>
+        <div class="card-value">2,30 m</div>
+        <div class="card-unit">pé-direito mínimo</div>
+        <div class="card-desc">Art. 114 – Lei 1866/79 | Portaria MCID 725/2023</div>
+      </div>
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-icon">⚽</div>
+        <div class="card-label">Área de Lazer</div>
+        <div class="card-title">Considerado permanência prolongada</div>
+        <div class="card-value">2,50 m</div>
+        <div class="card-unit">pé-direito mínimo</div>
+        <div class="card-desc">Cód. de Obras define lazer como permanência prolongada.</div>
+      </div>
+      <div class="card" style="--card-accent:#f97316">
+        <div class="card-icon">🔧</div>
+        <div class="card-label">Áreas Técnicas / Depósito</div>
+        <div class="card-title">Sem especificação legal</div>
+        <div class="card-value">—</div>
+        <div class="card-unit">sem restrição fixada</div>
+        <div class="card-desc">Não há especificação de pé-direito mínimo na legislação vigente para áreas técnicas e depósitos de cerâmica.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">📋 Resumo Completo por Ambiente</div>
+      <table>
+        <thead><tr><th>Ambiente</th><th>Pé-Direito Mínimo</th><th>Base</th></tr></thead>
+        <tbody>
+          <tr><td>Sala Estar / Jantar</td><td class="val-highlight" style="color:#0ea5e9">2,60 m</td><td>Portaria MCID 725/2023</td></tr>
+          <tr><td>Dormitórios</td><td class="val-highlight" style="color:#0ea5e9">2,60 m</td><td>Portaria MCID 725/2023</td></tr>
+          <tr><td>Cozinha</td><td class="val-highlight" style="color:#0ea5e9">2,60 m</td><td>Portaria MCID 725/2023</td></tr>
+          <tr><td>Área de Serviço</td><td class="val-highlight" style="color:#0ea5e9">2,60 m</td><td>Portaria MCID 725/2023</td></tr>
+          <tr><td>Banheiro</td><td class="val-highlight" style="color:#6366f1">2,30 m</td><td>Art. 114 – Lei 1866/79</td></tr>
+          <tr><td>Banheiro PCD</td><td class="val-highlight" style="color:#6366f1">2,30 m</td><td>Art. 114 – Lei 1866/79</td></tr>
+          <tr><td>Circulação interna</td><td class="val-highlight" style="color:#6366f1">2,30 m</td><td>Art. 114 – Lei 1866/79</td></tr>
+          <tr><td>Circulação uso comum</td><td class="val-highlight" style="color:#6366f1">2,30 m</td><td>Art. 114 – Lei 1866/79</td></tr>
+          <tr><td>Lazer</td><td class="val-highlight" style="color:#10b981">2,50 m</td><td>Cód. de Obras</td></tr>
+          <tr><td>Áreas Técnicas / Depósito</td><td><span class="tag-na">— (sem min. fixado)</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CIRCULAÇÃO -->
+  <div class="section" id="circulacao" style="--sec-color:#ef4444">
+    <div class="section-title"><span class="accent">🚪</span> Circulação, Escada &amp; Elevador</div>
+    <p class="section-sub">Base: Arts. 82–90, 138–140 – Lei 1866/79 | NBR 9050 | NBR 9077</p>
+
+    <div class="cards-grid">
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-icon">🪜</div>
+        <div class="card-label">Escada Comum – Degrau</div>
+        <div class="card-title">Piso mínimo (P)</div>
+        <div class="card-value">0,25 m</div>
+        <div class="card-desc">Uso privativo. Uso comum: mín. 0,30 m. Espelho máx. 0,18 m. Fórmula de Blondel aplicável (P + 2E).</div>
+      </div>
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-icon">↕️</div>
+        <div class="card-label">Escada – Altura Livre</div>
+        <div class="card-title">Passagem mínima</div>
+        <div class="card-value">2,30 m</div>
+        <div class="card-desc">Art. 82 – altura livre igual ou superior a 2,30 m. Largura mínima 1,20 m (uso comum).</div>
+      </div>
+      <div class="card" style="--card-accent:#f97316">
+        <div class="card-icon">🛗</div>
+        <div class="card-label">Elevador – Obrigatoriedade</div>
+        <div class="card-title">Altura do último pav. &gt; 10 m</div>
+        <div class="card-value">&gt; 10 m</div>
+        <div class="card-unit">altura H obriga elevador</div>
+        <div class="card-desc">Art. 138. Exceção: habitações unifamiliares. Acima de 23 m: mínimo 2 elevadores.</div>
+      </div>
+      <div class="card" style="--card-accent:#0ea5e9">
+        <div class="card-icon">🏢</div>
+        <div class="card-label">Circulação Uso Comum</div>
+        <div class="card-title">Largura mínima de corredor</div>
+        <div class="card-value">1,20 m</div>
+        <div class="card-unit">largura mínima</div>
+        <div class="card-desc">Para extensão > 10 m, acrescer 0,10 m por metro excedente. Seção C do Cód. de Obras.</div>
+      </div>
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-icon">📦</div>
+        <div class="card-label">Hall Elevador</div>
+        <div class="card-title">Largura mínima</div>
+        <div class="card-value">1,50 m</div>
+        <div class="card-unit">largura mínima</div>
+        <div class="card-desc">Art. 138 do Código de Obras.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">🪜 Escada – Resumo de Dimensões</div>
+      <table>
+        <thead><tr><th>Parâmetro</th><th>Mínimo</th><th>Máximo</th><th>Base</th></tr></thead>
+        <tbody>
+          <tr><td>Piso (P) – uso privativo</td><td>0,25 m</td><td>—</td><td>Art. 83 – Lei 1866/79</td></tr>
+          <tr><td>Piso (P) – uso comum</td><td>0,30 m</td><td>—</td><td>Art. 83 – Lei 1866/79</td></tr>
+          <tr><td>Espelho (E)</td><td>—</td><td>0,18 m</td><td>Art. 83 – Lei 1866/79</td></tr>
+          <tr><td>Largura mínima</td><td>1,20 m</td><td>—</td><td>Lei 1866/79</td></tr>
+          <tr><td>Patamares</td><td colspan="2">Obrigatórios a cada 19 degraus; dim. mín. 0,80 m</td><td>Art. 170 – Lei 1866/79</td></tr>
+          <tr><td>Proporção</td><td colspan="2">Fórmula de Blondel: P + 2E</td><td>NBR 9050 | NBR 9077</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-info">
+      <span class="alert-icon">🛗</span>
+      <div><strong>Resumo Elevadores</strong> H &gt; 10 m → obrigatório. H &gt; 23 m → mínimo 2 elevadores. Todos os pavimentos devem ser servidos. Cálculo de tráfego conforme normas técnicas oficiais (Art. 139).</div>
+    </div>
+  </div>
+
+  <!-- VAGAS -->
+  <div class="section" id="vagas" style="--sec-color:#a855f7">
+    <div class="section-title"><span class="accent">🚗</span> Vagas de Estacionamento</div>
+    <p class="section-sub">Base: Arts. 35, 37, 38 – LOUOS (LC 74/2005) | Termo de Referência 006 Multirresidencial</p>
+
+    <div class="cards-grid">
+      <div class="card" style="--card-accent:#a855f7">
+        <div class="card-icon">📐</div>
+        <div class="card-label">Dimensão da Vaga</div>
+        <div class="card-title">Automóvel padrão</div>
+        <div class="card-value">2,4 × 4,8 m</div>
+        <div class="card-unit">= 11,52 m² por vaga</div>
+        <div class="card-desc">Art. 38 – LOUOS. Vagas PCD: 3,60 × 4,80 m.</div>
+      </div>
+      <div class="card" style="--card-accent:#f97316">
+        <div class="card-icon">🏍️</div>
+        <div class="card-label">Moto / Bicicleta</div>
+        <div class="card-title">&gt; 20 vagas exigidas</div>
+        <div class="card-value">+10%</div>
+        <div class="card-unit">para motos e bicicletas</div>
+        <div class="card-desc">Dim. moto/bici: 1,2 × 2,4 m. Pode ser em área de acesso reduzido. Admite sistema alternativo para bicicletas.</div>
+      </div>
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-icon">♿</div>
+        <div class="card-label">Vagas PCD + Visitante</div>
+        <div class="card-title">Multirresidencial &gt; 50 UH</div>
+        <div class="card-value">2% + 5%</div>
+        <div class="card-unit">PCD + visitante</div>
+        <div class="card-desc">2% = vagas PCD (3,60 × 4,80 m) + 5% visitante sobre total de vagas exigidas. Preferência fora da área privativa.</div>
+      </div>
+      <div class="card" style="--card-accent:#0ea5e9">
+        <div class="card-icon">↔️</div>
+        <div class="card-label">Corredor de Circulação</div>
+        <div class="card-title">Vagas até 45°</div>
+        <div class="card-value">3 m</div>
+        <div class="card-unit">largura mínima</div>
+        <div class="card-desc">Vagas em ângulo &gt; 45°: corredor mín. 5 m. Art. 38, b/c – LOUOS.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">✅ Permissões Especiais – Vagas</div>
+      <table>
+        <thead><tr><th>Questão</th><th>Permitido?</th><th>Detalhe</th></tr></thead>
+        <tbody>
+          <tr><td>Vagas presas (enclausuradas)</td><td><span class="tag-sim">SIM</span></td><td>Art. 38 §4º – para mesma unidade residencial</td></tr>
+          <tr><td>Vagas no recuo frontal</td><td><span class="tag-sim">SIM</span></td><td>Art. 37 II e) – estacionamento descoberto é admitido no recuo de frente</td></tr>
+          <tr><td>Vagas no recuo lateral/fundo (Z3/Z4)</td><td><span class="tag-sim">SIM</span></td><td>Art. 37 V – garagem e depósitos nos recuos laterais e fundos do térreo em Z3 e Z4</td></tr>
+          <tr><td>Vagas em subsolo (não computável no CA)</td><td><span class="tag-sim">SIM</span></td><td>Art. 37 §2º – subsolo não computa para índices urbanísticos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-warn">
+      <span class="alert-icon">📌</span>
+      <div><strong>Quantidade de Vagas</strong> LOUOS define 1 vaga por unidade. Há <b>flexibilização para HIS</b>. Acima de 200 vagas (exceto residencial com &gt; 2 vagas/UH) → sujeito a EIV.</div>
+    </div>
+  </div>
+
+  <!-- PARÂMETROS URBANOS -->
+  <div class="section" id="urbanismo" style="--sec-color:#f97316">
+    <div class="section-title"><span class="accent">🏙️</span> Parâmetros Urbanísticos</div>
+    <p class="section-sub">Base: PDDUA – LC 341/2018 (Anexos 8.1 e 8.2) | LOUOS – LC 74/2005 | LC 469/2022 | Lei 6.914/2022</p>
+
+    <div class="alert alert-warn">
+      <span class="alert-icon">🗺️</span>
+      <div><strong>Atenção – Parâmetros Variáveis por Zona</strong> CA, TO, Gabarito, Recuos e Permeabilidade dependem da <b>Zona Urbana</b> do terreno (Anexos 8.1 e 8.2 do PDDUA). <b>Sempre consultar o zoneamento específico do lote.</b></div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card" style="--card-accent:#f97316">
+        <div class="card-icon">📊</div>
+        <div class="card-label">Coeficiente de Aproveitamento</div>
+        <div class="card-title">CA – Variável por zona</div>
+        <div class="card-value">Variável</div>
+        <div class="card-desc">Consultar Anexo 8.1 e 8.2 do PDDUA. Outorga onerosa permite ampliar além do CA básico. Calculadora: oodc.campogrande.ms.gov.br</div>
+      </div>
+      <div class="card" style="--card-accent:#f97316">
+        <div class="card-icon">📐</div>
+        <div class="card-label">Taxa de Ocupação</div>
+        <div class="card-title">TO – por zona urbana</div>
+        <div class="card-value">50–70%</div>
+        <div class="card-unit">conforme zoneamento</div>
+        <div class="card-desc">Pode acrescer mediante contrapartida financeira: TO 50% → +10% | TO 70% → +5%. Consultar Anexo 8.2.</div>
+      </div>
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-icon">💧</div>
+        <div class="card-label">Área Permeável</div>
+        <div class="card-title">Depende da Zona Ambiental</div>
+        <div class="card-value">Variável</div>
+        <div class="card-desc">Atender taxa de permeabilidade E Índice de Relevância Ambiental. Base: Lei 6.914/2022 | PDDUA Anexo 7.1.</div>
+      </div>
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-icon">📋</div>
+        <div class="card-label">EIV – Obrigatório</div>
+        <div class="card-title">Estudo de Impacto de Vizinhança</div>
+        <div class="card-value">&gt; 100 UH</div>
+        <div class="card-unit">ou outros gatilhos</div>
+        <div class="card-desc">Também: &gt; 20.000 m², testada &gt; 250 m, ≥ 200 vagas, ≥ 600 pessoas. EIV não substitui EIA ambiental.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">🏙️ Parâmetros Gerais e Computabilidade</div>
+      <table>
+        <thead><tr><th>Item</th><th>Regra / Valor</th><th>Base Legal</th></tr></thead>
+        <tbody>
+          <tr><td>Gabarito máximo</td><td><span class="tag-var">Variável</span> – Índice de Elevação por zona (Anexo 8.2)</td><td>PDDUA</td></tr>
+          <tr><td>Recuos (frontal, fundos, lateral)</td><td><span class="tag-var">Variável</span> – por zona urbana (Anexo 8.2)</td><td>PDDUA</td></tr>
+          <tr><td>Distância entre torres no mesmo lote</td><td>Mínimo <b>3,00 m</b> entre edificações</td><td>Art. 100 – Lei 1866/79</td></tr>
+          <tr><td>Calçada de acesso à torre</td><td>Mínimo <b>1,20 m</b> de largura</td><td>Art. 36 XI – LOUOS</td></tr>
+          <tr><td>Itens computáveis no CA</td><td>Áreas com pé-direito &gt; 2,10 m | Balanços &gt; 1,50 m</td><td>Art. 4º III – LOUOS</td></tr>
+          <tr><td>Itens NÃO computáveis</td><td>Subsolo (garagem) | Marquise ≤ 1,50 m | Beiral ≤ 1,50 m</td><td>Art. 4º XLVI; Art. 37 §2º – LOUOS</td></tr>
+          <tr><td>Outorga Onerosa</td><td><span class="tag-var">Variável</span> – calculadora em oodc.campogrande.ms.gov.br</td><td>LC 469/2022</td></tr>
+          <tr><td>Zona Urbana 5 (ZU5)</td><td>⛔ Não permite usos E1, E2 e E3</td><td>LOUOS</td></tr>
+          <tr><td>Zona de Expansão</td><td>⛔ Não permite E1, E2 e E3</td><td>LOUOS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title" style="font-size:15px; margin-bottom:14px;">🗺️ Parcelamento do Solo</div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">📏 Lotes e Glebas – tamanhos mínimos</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body"><p>Variável conforme Zona Urbana – Anexo 8.2 do PDDUA. Para loteamentos: a partir do Art. 46 da LOUOS. Loteamento de Interesse Social = tipo L2. Consultar testadas mínimas por tipo de lote.</p></div>
+    </div>
+    <div class="collapsible">
+      <div class="coll-head" onclick="toggleColl(this)">
+        <span class="coll-title">🎁 Doação em Loteamentos e Desmembramentos</span>
+        <span class="coll-arrow">▶</span>
+      </div>
+      <div class="coll-body"><p>Loteamentos L2 (HIS): 10% da área total para equipamentos comunitários. Desmembramento &gt; 20.000 m²: doação de 5% ao município. Glebas ≤ 20.000 m²: doação apenas da área para via, sem equipamentos comunitários.</p></div>
+    </div>
+  </div>
+
+  <!-- UNIDADES ESPECIAIS -->
+  <div class="section" id="especiais" style="--sec-color:#14b8a6">
+    <div class="section-title"><span class="accent">♿</span> Unidades Especiais, Lazer &amp; Outros</div>
+    <p class="section-sub">Base: NBR 9050 | Decreto 9.451/2018 | Resolução SEMADES 01/2025 | Termo de Referência 006 Multirresidencial</p>
+
+    <div class="dual">
+      <div class="alert alert-info">
+        <span class="alert-icon">♿</span>
+        <div><strong>PCD – Acessibilidade</strong> Seguir NBR 9050 conforme Decreto Federal 9.451/2018 e Resolução SEMADES 01/2025. Inserir recuos de manobra e espaçamentos mínimos do Anexo I. Indicar planta acessível no projeto.</div>
+      </div>
+      <div class="alert alert-success">
+        <span class="alert-icon">🧹</span>
+        <div><strong>Vestiário / Zeladoria</strong> Edifícios com &gt; 12 apartamentos: vestiário obrigatório de 4,00 m² (Art. 178 – Lei 1866/79). Zeladoria e ADM não mencionados na legislação vigente.</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card" style="--card-accent:#14b8a6">
+        <div class="card-icon">🛁</div>
+        <div class="card-label">Banheiro PCD</div>
+        <div class="card-title">Com box e chuveiro</div>
+        <div class="card-value">5,60 m²</div>
+        <div class="card-unit">área mínima | Ø 2,00 m</div>
+        <div class="card-desc">NBR 9050 + Decreto 9.451/2018 + Resolução SEMADES 01/2025 + Portaria MCID 725/2023.</div>
+      </div>
+      <div class="card" style="--card-accent:#14b8a6">
+        <div class="card-icon">🛏️</div>
+        <div class="card-label">Dormitório PCD</div>
+        <div class="card-title">Sem dimensão mínima fixada</div>
+        <div class="card-value">—</div>
+        <div class="card-desc">Decreto 9.451/2018 Anexo I: ao menos 1 dormitório com área de manobra 180°, possibilidade de compensação pelo vão da porta e área de transferência lateral para a cama.</div>
+      </div>
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-icon">⚽</div>
+        <div class="card-label">Lazer Coletivo (URBIS)</div>
+        <div class="card-title">Urb. Interesse Social</div>
+        <div class="card-value">3–6 m²/UH</div>
+        <div class="card-unit">por unidade habitacional</div>
+        <div class="card-desc">MZ1: 3 m²/UH | Demais URBIS: 6 m²/UH. A partir de 10 UH: área de lazer comum ≥ 3 m²/UH (pode reduzir 50% se em área privativa).</div>
+      </div>
+      <div class="card" style="--card-accent:#f97316">
+        <div class="card-icon">🧹</div>
+        <div class="card-label">Vestiário Obrigatório</div>
+        <div class="card-title">&gt; 12 apartamentos</div>
+        <div class="card-value">4,00 m²</div>
+        <div class="card-unit">área mínima</div>
+        <div class="card-desc">Art. 178 Parágrafo Único – Lei 1866/79. Obrigatório além das demais exigências do artigo.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">📋 Checklist – Termos de Referência Municipais</div>
+      <table>
+        <thead><tr><th>Exigência / Tema</th><th>Status / Observação</th></tr></thead>
+        <tbody>
+          <tr><td>Sistema viário e análise AGETRAN</td><td><span class="tag-var">Verificar GDU</span></td></tr>
+          <tr><td>Drenagem e Licenciamento Ambiental</td><td><span class="tag-var">Verificar GDU</span></td></tr>
+          <tr><td>Índice de Relevância Ambiental</td><td><span class="tag-var">Verificar Lei 6.914/2022</span></td></tr>
+          <tr><td>Bicicletário</td><td><span class="tag-var">Verificar TR 006</span></td></tr>
+          <tr><td>Acessibilidade (calçadas perimetrais)</td><td><span class="tag-var">NBR 9050 + TR Habite-se</span></td></tr>
+          <tr><td>Infraestrutura urbana</td><td><span class="tag-var">Verificar GDU</span></td></tr>
+          <tr><td>Faixa non aedificandi</td><td><span class="tag-var">Verificar GDU</span></td></tr>
+          <tr><td>Paisagismo</td><td><span class="tag-var">Verificar GDU</span></td></tr>
+          <tr><td>LC 551/2025 – HABITA+CG</td><td><span class="tag-sim">IMPORTANTE – Analisar!</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-warn">
+      <span class="alert-icon">📌</span>
+      <div><strong>Documentos Essenciais a Consultar</strong> Termo de Referência 006 – Multirresidencial | Termo de Referência para Alvará (Multirresidencial/Comercial &gt; 500 m²) – TRCMCSI | Guia de Diretrizes Urbanísticas (GDU) da Prefeitura de Campo Grande.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(el, sec) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(sec).classList.add('active');
+}
+function switchTabById(sec) {
+  const tab = document.querySelector(`.tab[data-sec="${sec}"]`);
+  if (tab) switchTab(tab, sec);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toggleColl(head) {
+  const body = head.nextElementSibling;
+  const arrow = head.querySelector('.coll-arrow');
+  body.classList.toggle('show');
+  arrow.classList.toggle('open');
+}
+</script>
+</body>
+</html>
